@@ -155,5 +155,12 @@ int main() {
     }
   };
 
+  "get_short_version_string"_test = [] {
+    expect("1.2.3"sv == pqrs::cf::bundle::get_short_version_string("data/NoBundlePackageType.app"));
+    expect(std::nullopt == pqrs::cf::bundle::get_short_version_string("data/NoBundlePackageType.bundle"));
+    expect(std::nullopt == pqrs::cf::bundle::get_short_version_string("/Applications/NotFound.app"));
+    expect(std::nullopt == pqrs::cf::bundle::get_short_version_string(CFBundleRef{}));
+  };
+
   return 0;
 }

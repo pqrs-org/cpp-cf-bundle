@@ -64,4 +64,20 @@ constexpr std::string_view package_type_finder{"FNDR"};
          package_type == package_type_finder;
 }
 
+[[nodiscard]] inline std::optional<std::string> get_short_version_string(CFBundleRef bundle = CFBundleGetMainBundle()) {
+  if (bundle) {
+    return make_string(CFBundleGetValueForInfoDictionaryKey(bundle, CFSTR("CFBundleShortVersionString")));
+  }
+  return std::nullopt;
+}
+
+[[nodiscard]] inline std::optional<std::string> get_short_version_string(const std::filesystem::path& bundle_path) {
+  if (auto url = make_file_path_url(bundle_path.string(), true)) {
+    if (auto bundle = adopt_cf_ptr(CFBundleCreate(nullptr, *url))) {
+      return get_short_version_string(*bundle);
+    }
+  }
+  return std::nullopt;
+}
+
 } // namespace pqrs::cf::bundle

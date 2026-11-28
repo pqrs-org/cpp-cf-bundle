@@ -8,6 +8,8 @@
     <string>6.0</string>
     <key>CFBundleName</key>
     <string>NoBundlePackageType</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.2.3</string>
     <key>CFBundleSupportedPlatforms</key>
     <array>
       <string>MacOSX</string>
