@@ -24,8 +24,10 @@ constexpr std::string_view package_type_finder{"FNDR"};
 
 [[nodiscard]] inline std::optional<std::string> get_package_type(const std::filesystem::path& bundle_path,
                                                                  bool guess_if_missing_package_type = false) {
-  if (auto url = make_file_path_url(bundle_path.string(), true)) {
-    if (auto bundle = adopt_cf_ptr(CFBundleCreate(nullptr, *url))) {
+  if (auto url = make_file_path_url(bundle_path.string(),
+                                    true)) {
+    if (auto bundle = adopt_cf_ptr(CFBundleCreate(nullptr,
+                                                  *url))) {
       if (auto info_dictionary = CFBundleGetInfoDictionary(*bundle)) {
         if (auto type = CFDictionaryGetValue(info_dictionary,
                                              CFSTR("CFBundlePackageType"))) {
@@ -66,14 +68,17 @@ constexpr std::string_view package_type_finder{"FNDR"};
 
 [[nodiscard]] inline std::optional<std::string> get_short_version_string(CFBundleRef bundle = CFBundleGetMainBundle()) {
   if (bundle) {
-    return make_string(CFBundleGetValueForInfoDictionaryKey(bundle, CFSTR("CFBundleShortVersionString")));
+    return make_string(CFBundleGetValueForInfoDictionaryKey(bundle,
+                                                            CFSTR("CFBundleShortVersionString")));
   }
   return std::nullopt;
 }
 
 [[nodiscard]] inline std::optional<std::string> get_short_version_string(const std::filesystem::path& bundle_path) {
-  if (auto url = make_file_path_url(bundle_path.string(), true)) {
-    if (auto bundle = adopt_cf_ptr(CFBundleCreate(nullptr, *url))) {
+  if (auto url = make_file_path_url(bundle_path.string(),
+                                    true)) {
+    if (auto bundle = adopt_cf_ptr(CFBundleCreate(nullptr,
+                                                  *url))) {
       return get_short_version_string(*bundle);
     }
   }
